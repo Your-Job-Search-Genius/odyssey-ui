@@ -3,6 +3,12 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.0.4
+
+### Fixes
+
+- **An error hint directly in a dialog no longer crashes the page.** `HintText isInvalid` always asked React Aria for the `errorMessage` slot, which fields provide but `Dialog` doesn't, so it threw `Invalid slot "errorMessage"`. It now uses the slot only where the surrounding component offers it. `MultiSelect`, `InputTags` and `InputTagsOuter` crashed the same way with an invalid `hint` in a dialog, and are fixed too. Hints inside fields are still linked to their input for screen readers.
+
 ## odyssey-ui 4.0.3
 
 ### Fixes

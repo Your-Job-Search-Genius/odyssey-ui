@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import { type ReactNode, type Ref, useContext } from "react";
 import type { TextProps as AriaTextProps } from "react-aria-components";
-import { Text as AriaText } from "react-aria-components";
+import { Text as AriaText, TextContext as AriaTextContext } from "react-aria-components";
 import { cx } from "@/utils/cx";
 
 interface HintTextProps extends AriaTextProps {
@@ -14,10 +14,16 @@ interface HintTextProps extends AriaTextProps {
 }
 
 export const HintText = ({ isInvalid, className, size = "md", ...props }: HintTextProps) => {
+    const context = useContext(AriaTextContext);
+    const slots = context && "slots" in context ? context.slots : undefined;
+    const slot = isInvalid ? "errorMessage" : "description";
+
     return (
         <AriaText
             {...props}
-            slot={isInvalid ? "errorMessage" : "description"}
+            // React Aria throws on a slot the nearest context doesn't list, e.g. "errorMessage" directly in a Dialog.
+            // `null` opts out of the context; Text supports it, but its `slot` type doesn't include it.
+            slot={(!slots || slots[slot] ? slot : null) as string | undefined}
             className={cx(
                 "text-sm text-tertiary",
 
