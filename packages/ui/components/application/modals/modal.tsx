@@ -281,7 +281,16 @@ export const ModalHeader = ({
             </div>
 
             {/* Before `children` in the DOM: it sits top-right, above anything passed in (e.g. tabs), so Tab must reach it first. */}
-            {hasClose && <CloseButton theme="white" label={closeLabel} autoFocus={autoFocus} className="absolute top-3.5 right-3.5" onClick={onClose} />}
+            {/* `default`/`light-inset` dialogs are `bg-primary`, which turns dark in dark mode; the others are always dark. */}
+            {hasClose && (
+                <CloseButton
+                    theme={variant === "default" || variant === "light-inset" ? "surface" : "white"}
+                    label={closeLabel}
+                    autoFocus={autoFocus}
+                    className="absolute top-3.5 right-3.5"
+                    onClick={onClose}
+                />
+            )}
 
             {children}
         </div>
