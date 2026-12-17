@@ -3,11 +3,17 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
-## Unreleased
+## odyssey-ui 4.0.5
 
 ### Fixes
 
 - **The `ModalHeader` close button follows the theme.** On `default` and `light-inset` dialogs (`bg-primary`, which turns dark in dark mode) it was the fixed white square, so dark-mode dialogs kept a light-theme button. It now uses the new `CloseButton` theme `surface`: the same white square in light mode, and a `bg-tertiary` square with an `fg-primary` icon in dark mode. Its keyboard focus ring is the theme's focus ring instead of white, which couldn't be seen on a white dialog. `dark`, `dark-inset` and `translucent` dialogs keep the white square. Jira: ACMS-4802.
+
+## odyssey-ui 4.0.4
+
+### Fixes
+
+- **An error hint directly in a dialog no longer crashes the page.** `HintText isInvalid` always asked React Aria for the `errorMessage` slot, which fields provide but `Dialog` doesn't, so it threw `Invalid slot "errorMessage"`. It now uses the slot only where the surrounding component offers it. `MultiSelect`, `InputTags` and `InputTagsOuter` crashed the same way with an invalid `hint` in a dialog, and are fixed too. Hints inside fields are still linked to their input for screen readers.
 
 ## odyssey-ui 4.0.3
 
