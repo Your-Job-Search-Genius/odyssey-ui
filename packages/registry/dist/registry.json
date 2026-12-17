@@ -1,6 +1,6 @@
 {
-  "version": "4.0.4",
-  "generatedAt": "library@4.0.4+components:177+tokens:278+icons:1234",
+  "version": "4.0.5",
+  "generatedAt": "library@4.0.5+components:177+tokens:278+icons:1234",
   "library": {
     "packageName": "@your-job-search-genius/odyssey-ui",
     "importPath": "@your-job-search-genius/odyssey-ui/components"
@@ -8497,11 +8497,12 @@
           "enumValues": [
             "white",
             "light",
-            "dark"
+            "dark",
+            "surface"
           ],
           "required": false,
           "default": "light",
-          "description": "`light`/`dark` are icon-only for light/dark surfaces; `white` is the solid white square for dark dialogs (fixed 26px)."
+          "description": "`light`/`dark` are icon-only for light/dark surfaces. `white` is the solid white square for dark dialogs;\n`surface` is that square for dialogs that follow the theme (white in light mode, dark in dark mode). Both are a fixed 26px."
         },
         {
           "name": "size",
