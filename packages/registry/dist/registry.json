@@ -6299,7 +6299,7 @@
           "type": "boolean | undefined",
           "required": false,
           "default": "false",
-          "description": "Grows the frame to fit its content. Measuring needs same-origin access to the frame, which\nthis turns on (`sandbox=\"allow-same-origin\"`); scripts stay blocked, so only use it for HTML\nyou trust not to rely on scripts or forms (e.g. your own email templates). The frame then has\nnothing to scroll, so it is taken out of the Tab order."
+          "description": "Grows the frame to fit its content. Measuring needs same-origin access to the frame, which\nthis turns on (`sandbox=\"allow-same-origin\"`); scripts stay blocked, so only use it for HTML\nyou trust not to rely on scripts or forms (e.g. your own email templates)."
         },
         {
           "name": "surface",
@@ -6339,7 +6339,7 @@
           "code": "<HtmlPreview title=\"Preview\" html={template.html} autoHeight />"
         }
       ],
-      "a11y": "`title` is required and becomes the frame's accessible name. With a fixed height the frame is a single tab stop (so its content can be scrolled by keyboard); with autoHeight it has nothing to scroll and is left out of the Tab order. Either way its content is reachable by assistive tech as a separate document.",
+      "a11y": "`title` is required and becomes the frame's accessible name. The frame is a single tab stop: with focus in it the arrow keys scroll it (or, with autoHeight, its scrolling parent), and the box shows the focus ring. Its content is reachable by assistive tech as a separate document.",
       "doNot": [
         "Do not use a raw <iframe> -- use HtmlPreview.",
         "Do not turn on autoHeight for HTML you don't control; it enables same-origin access so the content can be measured.",
