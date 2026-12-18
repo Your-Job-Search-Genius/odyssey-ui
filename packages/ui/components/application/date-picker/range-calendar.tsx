@@ -115,16 +115,31 @@ export const RangeCalendar = ({ presets, visibleDuration, showOutOfRangeDates = 
     const ContextWrapper = context ? Fragment : RangeCalendarContextProvider;
 
     const visibleDurationMonths = visibleDuration?.months || (isDesktop ? 2 : 1);
+    const presetRow = (showPresetsOnDesktop || !isDesktop) && presets && (
+        <div className="mt-1 flex flex-wrap justify-between gap-x-3 gap-y-1 px-2">
+            {Object.values(presets).map((preset) => (
+                <MobilePresetButton key={preset.label} value={preset.value}>
+                    {preset.label}
+                </MobilePresetButton>
+            ))}
+        </div>
+    );
+    // With two months the row spans both, above them: inside the first month it pushed that month's grid below the
+    // second's (ACMS-4064). w-0 min-w-full: the row wraps to the months' width instead of widening the popover.
+    const presetsAboveMonths = visibleDurationMonths > 1 && presetRow;
 
     return (
         <ContextWrapper>
             <AriaRangeCalendar
                 {...props}
-                className={(state) => cx("flex", typeof props.className === "function" ? props.className(state) : props.className)}
+                className={(state) =>
+                    cx(presetsAboveMonths ? "grid grid-cols-2" : "flex", typeof props.className === "function" ? props.className(state) : props.className)
+                }
                 visibleDuration={{
                     months: visibleDurationMonths,
                 }}
             >
+                {presetsAboveMonths && <div className="col-span-2 w-0 min-w-full px-4 pt-5 sm:px-6">{presetRow}</div>}
                 <div className="flex flex-col gap-3 px-4 py-5 sm:px-6 md:gap-2">
                     <div className={cx("relative flex items-center", visibleDurationMonths > 1 ? "justify-start" : "justify-between")}>
                         <Button slot="previous" iconLeading={ChevronLeft} size="sm" color="tertiary" className="size-8" />
@@ -144,15 +159,7 @@ export const RangeCalendar = ({ presets, visibleDuration, showOutOfRangeDates = 
                         </div>
                     )}
 
-                    {(showPresetsOnDesktop || !isDesktop) && presets && (
-                        <div className="mt-1 flex flex-wrap justify-between gap-x-3 gap-y-1 px-2">
-                            {Object.values(presets).map((preset) => (
-                                <MobilePresetButton key={preset.label} value={preset.value}>
-                                    {preset.label}
-                                </MobilePresetButton>
-                            ))}
-                        </div>
-                    )}
+                    {!presetsAboveMonths && presetRow}
 
                     <AriaCalendarGrid weekdayStyle="short" className="w-max max-md:mx-auto">
                         <AriaCalendarGridHeader>
