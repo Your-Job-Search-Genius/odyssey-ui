@@ -11,7 +11,7 @@ export const componentMeta = {
         parent: "Select",
         children: ["base/select/select-item"],
     },
-    a11y: "label is required for a real accessible name; placeholder text alone is not an accessible label. isRequired reflects required state to assistive tech automatically.",
+    a11y: 'label is required for a real accessible name; placeholder text alone is not an accessible label. isRequired reflects required state to assistive tech automatically. The trigger is a combobox (select-only combobox pattern), so NVDA switches to focus mode on it and Left/Right/Up/Down reach the Select; the open list sits in role="application", so one Escape closes it with NVDA running.',
     doNot: [
         "Do not use a raw HTML <select> -- always use this component (or Select.ComboBox for a searchable variant).",
         "Do not put anything other than Select.Item (directly, or returned from the items render-prop) inside Select's children.",

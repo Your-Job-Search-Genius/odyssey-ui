@@ -3,6 +3,17 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.0.7
+
+### Fixes
+
+- **`Select` and `Dropdown` work with NVDA's keys.** Checked against NVDA's source (`browseMode.py`):
+    - **One Escape closes the list or menu.** React Aria renders their popovers as dialogs, and NVDA gives a web dialog its own browse mode. With focus on a Select option, or on a menu rather than an item, NVDA was in focus mode there and kept the first Escape to switch to browse mode, so closing took two presses. The list and the menu now sit in `role="application"`, where NVDA has no browse mode and sends every key to the page. Options and items still announce on focus.
+    - **Arrow keys reach a closed `Select`.** NVDA treated the trigger (React Aria's "menu button") as a plain button and stayed in browse mode, so Left/Right/Up/Down moved NVDA's reading cursor instead of changing or opening the Select. The trigger is now `role="combobox"` (the ARIA select-only combobox pattern), which NVDA switches to focus mode for.
+    - **Opening a `Dropdown` always focuses an item.** The first item (or the one React Aria marked) gets focus however the menu was opened. Before, a mouse open, and an NVDA open that reached React Aria as a pointer press, left focus on the menu with no item focused ("Download as PDF" didn't show as focused). This matches the ARIA menu button pattern; mouse users now see the first item highlighted on open.
+
+    Jira: ACMS-3970, ACMS-4013, ACMS-4035, ACMS-4107, ACMS-4119, ACMS-4271, ACMS-4774, ACMS-4775, ACMS-4804.
+
 ## odyssey-ui 4.0.6
 
 ### Fixes
