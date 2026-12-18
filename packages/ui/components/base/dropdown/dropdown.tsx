@@ -171,20 +171,33 @@ const DropdownItem = ({
 interface DropdownMenuProps<T extends object> extends AriaMenuProps<T> {}
 
 /**
- * On a screen-reader (virtual) open React Aria marks the first item focused, but its queued focus for the menu itself lands
- * later and wins, so NVDA sits on the menu with no option focused and ArrowDown can't reach a lone item. Hand focus on to the
- * item React Aria marked (tabindex 0). Mouse opens mark no item, so they keep focus on the menu.
+ * Focus never stays on the menu itself: hand it on to the item React Aria marked (tabindex 0), else the first enabled item.
+ * On a screen-reader open React Aria marks the first item, but its queued focus for the menu lands later and wins. And an
+ * NVDA open can reach React Aria as a pointer press, which marks no item. Either way NVDA sat on the menu with no item
+ * focused, so "Download as PDF" didn't show as focused and ArrowDown couldn't reach a lone item. Focusing the first item on
+ * open is also what the ARIA menu button pattern asks for; a mouse open now highlights it too.
  */
-const focusMarkedItem = (event: FocusEvent<HTMLDivElement>) => {
+const focusMenuItem = (event: FocusEvent<HTMLDivElement>) => {
+    const menu = event.target;
     // Only the menu itself, not a submenu whose focus event bubbles here through its portal.
-    if (event.target.getAttribute("role") !== "menu" || event.target.parentElement !== event.currentTarget) return;
-    event.target.querySelector<HTMLElement>('[role^="menuitem"][tabindex="0"]')?.focus({ preventScroll: true });
+    if (menu.getAttribute("role") !== "menu" || menu.parentElement !== event.currentTarget) return;
+    const focusItem = () => {
+        const item =
+            menu.querySelector<HTMLElement>('[role^="menuitem"][tabindex="0"]') ??
+            menu.querySelector<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])');
+        item?.focus({ preventScroll: true });
+        return item;
+    };
+    // A mouse open focuses the menu before its items render; try once more on the next frame if focus is still there.
+    if (!focusItem()) requestAnimationFrame(() => menu.ownerDocument.activeElement === menu && focusItem());
 };
 
 const DropdownMenu = <T extends object>(props: DropdownMenuProps<T>) => {
     return (
-        // `contents`: the wrapper only listens for focus and adds no box.
-        <div className="contents" onFocus={focusMarkedItem}>
+        // role="application": React Aria renders the popover as a dialog, which NVDA gives its own browse mode. Whenever focus
+        // sat on the menu rather than an item, NVDA was in focus mode there and kept the first Escape to switch to browse mode,
+        // so closing took two presses. Inside an application NVDA sends every key to the page. Items still announce on focus.
+        <div role="application" onFocus={focusMenuItem}>
             <AriaMenu
                 {...props}
                 className={(state) =>

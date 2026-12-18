@@ -1,7 +1,8 @@
 "use client";
 
 import type { FC, ReactNode, Ref, RefAttributes } from "react";
-import { isValidElement } from "react";
+import { isValidElement, useMemo } from "react";
+import { mergeRefs } from "@react-aria/utils";
 import type { SelectProps as AriaSelectProps } from "react-aria-components";
 import { Button as AriaButton, ListBox as AriaListBox, Select as AriaSelect, SelectValue as AriaSelectValue } from "react-aria-components";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -43,12 +44,18 @@ interface SelectValueProps {
     variant?: "field" | "button";
 }
 
+// NVDA keeps a plain button (React Aria's "menu button") in browse mode, where the arrow keys move NVDA's reading cursor and
+// never reach the Select, so Left/Right/Up/Down did nothing. A combobox (the ARIA select-only combobox pattern) switches
+// NVDA to focus mode, so the keys work as they do without it. React Aria's Button drops a `role` prop, so set it here.
+const setComboboxRole = (button: HTMLButtonElement | null) => button?.setAttribute("role", "combobox");
+
 const SelectValue = ({ isOpen, isFocused, isInvalid, isDisabled, size, placeholder, icon, variant = "field", ref }: SelectValueProps) => {
     const isButton = variant === "button";
+    const buttonRef = useMemo(() => mergeRefs(ref, setComboboxRole), [ref]);
 
     return (
         <AriaButton
-            ref={ref}
+            ref={buttonRef}
             className={cx(
                 "relative flex w-full cursor-pointer items-center rounded-[10px] bg-primary ring-1 ring-secondary outline-hidden transition duration-100 ease-linear ring-inset",
                 isButton && "rounded-lg shadow-xs",
@@ -149,9 +156,15 @@ const Select = ({
                         <SelectValue {...state} {...{ placeholder, variant }} size={variant === "button" ? "sm" : size} icon={icon} />
 
                         <Popover size={size} className={rest.popoverClassName}>
-                            <AriaListBox items={items} className="size-full outline-hidden">
-                                {children}
-                            </AriaListBox>
+                            {/* React Aria renders this popover as a dialog, and NVDA gives a web dialog its own browse mode. With
+                                focus on an option NVDA is in focus mode there, and it keeps the first Escape to switch to browse
+                                mode, so closing the list took two presses. Inside role="application" NVDA has no browse mode and
+                                sends every key to the page: one Escape closes the list. Options still announce on focus. */}
+                            <div role="application">
+                                <AriaListBox items={items} className="size-full outline-hidden">
+                                    {children}
+                                </AriaListBox>
+                            </div>
                         </Popover>
 
                         {hint && (
