@@ -3,6 +3,12 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.0.6
+
+### Fixes
+
+- **`DateRangePicker` presets no longer push the first month down.** When the presets show as a row (any two-month layout without the preset column: medium-width windows and the bottom sheet at 200% zoom), the row sat inside the first month's column. That pushed the first month's grid below the second month's, so the two months were misaligned. The row now spans both months, above them, and wraps to their width instead of widening the popover. One-month layouts (phones, 300% and 400% zoom) and the wide preset column are unchanged. Jira: ACMS-4064.
+
 ## odyssey-ui 4.0.5
 
 ### Fixes
