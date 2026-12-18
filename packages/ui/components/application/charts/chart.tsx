@@ -277,6 +277,17 @@ const ChartTooltip = ({ tooltip, containerWidth }: ChartTooltipProps) => {
         setSize((prev) => (prev.width === rect.width && prev.height === rect.height ? prev : { width: rect.width, height: rect.height }));
     }, [tooltip]);
 
+    // Keyboard focus keeps the tooltip on screen. The first Tab scrolls the focused mark's hit area (a whole bar
+    // column) into view and arrow keys move with preventScroll, so at 300-400% zoom the tooltip could sit off screen
+    // or under a fixed bar (WCAG 2.4.11). "nearest" honours the scroller's scroll-padding; the scroll margin keeps the
+    // top of the focused mark below the tooltip in view too. Pointer hover never scrolls.
+    useEffect(() => {
+        const element = ref.current;
+        const active = document.activeElement;
+        if (!element || !tooltip || !size.width || !active?.hasAttribute("data-chart-item")) return;
+        if (element.parentElement?.contains(active)) element.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }, [tooltip, size]);
+
     if (!tooltip) return null;
 
     const gap = 10;
@@ -284,6 +295,7 @@ const ChartTooltip = ({ tooltip, containerWidth }: ChartTooltipProps) => {
     const left = Math.max(half, Math.min(containerWidth - half, tooltip.x));
     const flip = tooltip.y - size.height - gap < 0;
     const top = flip ? tooltip.y + gap : tooltip.y - gap;
+    const markMargin = gap + 24;
 
     return (
         <div
@@ -291,7 +303,13 @@ const ChartTooltip = ({ tooltip, containerWidth }: ChartTooltipProps) => {
             role="presentation"
             aria-hidden="true"
             className="pointer-events-none absolute z-10 flex min-w-32 flex-col gap-1 rounded-lg bg-primary-solid px-3 py-2 shadow-lg"
-            style={{ left, top, transform: `translate(-50%, ${flip ? "0" : "-100%"})`, visibility: size.width ? "visible" : "hidden" }}
+            style={{
+                left,
+                top,
+                transform: `translate(-50%, ${flip ? "0" : "-100%"})`,
+                visibility: size.width ? "visible" : "hidden",
+                ...(flip ? { scrollMarginTop: markMargin } : { scrollMarginBottom: markMargin }),
+            }}
         >
             <p className="text-xs font-semibold text-white">{tooltip.title}</p>
             {tooltip.rows.length > 0 && (
