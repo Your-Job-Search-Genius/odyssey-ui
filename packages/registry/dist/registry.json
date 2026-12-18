@@ -9635,7 +9635,7 @@
           "code": "<Dropdown.Menu>\n  <Dropdown.Section selectionMode=\"single\" selectedKeys={[theme]} onSelectionChange={(keys) => setTheme([...keys][0])}>\n    <Dropdown.SectionHeader>Theme</Dropdown.SectionHeader>\n    <Dropdown.Item id=\"light\" label=\"Light\" />\n    <Dropdown.Item id=\"dark\" label=\"Dark\" />\n  </Dropdown.Section>\n</Dropdown.Menu>"
         }
       ],
-      "a11y": "Arrow keys move between items, typeahead jumps, Enter/Space activates, Escape closes and returns focus to the trigger. Give an icon-only trigger a specific name: <Dropdown.DotsButton aria-label=\"Actions for Acme\" /> (defaults to \"Open menu\"). Translate backLabel when submenus are used.",
+      "a11y": "Arrow keys move between items, typeahead jumps, Enter/Space activates, Opening focuses the first item (any input: mouse, keyboard or screen reader). Escape closes and returns focus to the trigger; the menu sits in role=\"application\", so with NVDA one Escape is enough. Give an icon-only trigger a specific name: <Dropdown.DotsButton aria-label=\"Actions for Acme\" /> (defaults to \"Open menu\"). Translate backLabel when submenus are used.",
       "doNot": [
         "Do not hand-position a portal menu -- use Dropdown (keyboard navigation and focus return come with it).",
         "Do not signal a destructive item by color alone and run it immediately; use variant=\"destructive\" and confirm with a dialog."
@@ -11503,7 +11503,7 @@
           "code": "<Select label=\"Team member\" placeholder=\"Select member\" items={users}>\n  {(item) => (\n    <Select.Item id={item.id} supportingText={item.email}>\n      {item.name}\n    </Select.Item>\n  )}\n</Select>"
         }
       ],
-      "a11y": "label is required for a real accessible name; placeholder text alone is not an accessible label. isRequired reflects required state to assistive tech automatically.",
+      "a11y": "label is required for a real accessible name; placeholder text alone is not an accessible label. isRequired reflects required state to assistive tech automatically. The trigger is a combobox (select-only combobox pattern), so NVDA switches to focus mode on it and Left/Right/Up/Down reach the Select; the open list sits in role=\"application\", so one Escape closes it with NVDA running.",
       "doNot": [
         "Do not use a raw HTML <select> -- always use this component (or Select.ComboBox for a searchable variant).",
         "Do not put anything other than Select.Item (directly, or returned from the items render-prop) inside Select's children."
