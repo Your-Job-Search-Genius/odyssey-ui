@@ -64,8 +64,9 @@ export const DateRangePicker = ({ value: valueProp, defaultValue, onChange, onAp
     const formattedStartDate = value?.start ? formatter.format(value.start.toDate(getLocalTimeZone())) : "Select date";
     const formattedEndDate = value?.end ? formatter.format(value.end.toDate(getLocalTimeZone())) : "Select date";
 
-    const presets = useMemo(
-        () => ({
+    const { minValue, maxValue } = props;
+    const presets = useMemo(() => {
+        const all = {
             today: { label: "Today", value: { start: now, end: now } },
             yesterday: { label: "Yesterday", value: { start: now.subtract({ days: 1 }), end: now.subtract({ days: 1 }) } },
             thisWeek: { label: "This week", value: { start: startOfWeek(now, locale), end: endOfWeek(now, locale) } },
@@ -99,9 +100,16 @@ export const DateRangePicker = ({ value: valueProp, defaultValue, onChange, onAp
                     end: now,
                 },
             },
-        }),
-        [locale, now],
-    );
+        };
+        // Presets ignored minValue / maxValue: with maxValue={today}, "This month" ended on the 31st, an invalid range that put
+        // red error icons on both date fields (ACMS-4064). Clamp each preset to the allowed range; drop any wholly outside it.
+        const clamp = (date: DateValue) => (maxValue && date.compare(maxValue) > 0 ? maxValue : minValue && date.compare(minValue) < 0 ? minValue : date);
+        return Object.fromEntries(
+            Object.entries(all)
+                .filter(([, { value }]) => !(maxValue && value.start.compare(maxValue) > 0) && !(minValue && value.end.compare(minValue) < 0))
+                .map(([key, preset]) => [key, { ...preset, value: { start: clamp(preset.value.start), end: clamp(preset.value.end) } }]),
+        );
+    }, [locale, now, minValue, maxValue]);
 
     const calendar = (
         <RangeCalendar

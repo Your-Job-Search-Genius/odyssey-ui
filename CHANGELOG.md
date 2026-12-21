@@ -3,6 +3,12 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.0.9
+
+### Fixes
+
+- **`DateRangePicker` presets stay inside `minValue` / `maxValue`.** With `maxValue={today}` (e.g. "no future dates"), presets that end in the future (This week, This month, This year) set a range past the limit, so both date fields turned invalid and showed red error icons. This showed at 200% zoom and in other layouts that list every preset. Each preset is now clamped to the allowed range ("This month" becomes the 1st to today), and a preset wholly outside it is left out. Pickers without `minValue` / `maxValue` are unchanged. Jira: ACMS-4064.
+
 ## odyssey-ui 4.0.8
 
 ### Fixes
