@@ -257,6 +257,8 @@ const TableRow = <T extends object>({
                     "relative outline-focus-ring transition-colors after:pointer-events-none focus-visible:outline-2 focus-visible:-outline-offset-2",
                     isDetail ? "bg-secondary_subtle h-auto" : cx("hover:bg-secondary", size === "sm" ? "h-14" : "h-18"),
                     highlightSelectedRow && !isDetail && "selected:bg-secondary",
+                    // React Aria only reports hover on rows a click does something to (a row action or selection).
+                    state.isHovered && "cursor-pointer",
 
                     // Row border—using an "after" pseudo-element to avoid the border taking up space.
                     "[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:bottom-0 [&>td]:after:h-px [&>td]:after:w-full [&>td]:after:bg-border-secondary last:[&>td]:after:hidden [&>td]:focus-visible:after:opacity-0 focus-visible:[&>td]:after:opacity-0",

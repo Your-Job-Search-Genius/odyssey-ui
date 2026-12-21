@@ -3,6 +3,12 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.0.8
+
+### Fixes
+
+- **Clickable `Table` rows show the pointer cursor.** Rows with a row action (`onRowAction`) or selection got the hover fill but kept the arrow cursor, so nothing showed they could be clicked. They now show the pointer while hovered. Rows a click does nothing to (no action, no selection, or disabled) keep the default cursor, because React Aria only reports hover for clickable rows. Jira: ACMS-4858.
+
 ## odyssey-ui 4.0.7
 
 ### Fixes

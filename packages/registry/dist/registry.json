@@ -1,6 +1,6 @@
 {
-  "version": "4.0.7",
-  "generatedAt": "library@4.0.7+components:177+tokens:278+icons:1234",
+  "version": "4.0.8",
+  "generatedAt": "library@4.0.8+components:177+tokens:278+icons:1234",
   "library": {
     "packageName": "@your-job-search-genius/odyssey-ui",
     "importPath": "@your-job-search-genius/odyssey-ui/components"
