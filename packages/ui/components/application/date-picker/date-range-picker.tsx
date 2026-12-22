@@ -1,13 +1,21 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useContext, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { endOfMonth, endOfWeek, getLocalTimeZone, startOfMonth, startOfWeek, today } from "@internationalized/date";
 import { useControlledState } from "@react-stately/utils";
 import { useDateFormatter } from "react-aria";
 import type { DateRangePickerProps as AriaDateRangePickerProps, DateValue } from "react-aria-components";
-import { DateRangePicker as AriaDateRangePicker, Dialog as AriaDialog, Group as AriaGroup, Popover as AriaPopover, useLocale } from "react-aria-components";
+import {
+    DateRangePicker as AriaDateRangePicker,
+    Dialog as AriaDialog,
+    Group as AriaGroup,
+    Popover as AriaPopover,
+    DateRangePickerStateContext,
+    useLocale,
+} from "react-aria-components";
 import { BottomSheet } from "@/components/application/bottom-sheet/bottom-sheet";
 import { Button, type ButtonProps } from "@/components/base/buttons/button";
+import { HintText } from "@/components/base/input/hint-text";
 import { InputDateBase } from "@/components/base/input/input-date";
 import { Calendar as CalendarIcon } from "@/components/foundations/icons";
 import { useBreakpoint } from "@/hooks/use-breakpoint";
@@ -26,11 +34,67 @@ const getShortViewport = () => window.matchMedia(SHORT_VIEWPORT).matches;
 
 interface DateRangePickerProps extends AriaDateRangePickerProps<DateValue> {
     size?: ButtonProps["size"];
-    /** The function to call when the apply button is clicked. */
+    /** The function to call when the apply button is clicked. Apply is disabled while the range is invalid, e.g. a typed date outside `minValue` / `maxValue`. */
     onApply?: () => void;
     /** The function to call when the cancel button is clicked. Cancel also restores the range the picker had when it opened. */
     onCancel?: () => void;
 }
+
+interface PickerActionsProps {
+    close: () => void;
+    onCancel: () => void;
+    onApply?: () => void;
+}
+
+/** The typed start / end fields, the range's error message, and Cancel / Apply. Renders inside the picker, so it can read its state. */
+const PickerActions = ({ close, onCancel, onApply }: PickerActionsProps) => {
+    // A typed date isn't held to minValue / maxValue like the calendar's cells: React Aria takes it and only marks the
+    // range invalid, so Apply used to apply it. Show why the range is invalid and keep Apply disabled until it's fixed
+    // (ACMS-4794). Realtime validation, so this holds with validationBehavior="native" too.
+    const validation = useContext(DateRangePickerStateContext)?.realtimeValidation;
+    const isInvalid = validation?.isInvalid ?? false;
+    const errorMessage = validation?.validationErrors.join(" ");
+
+    return (
+        <div className="flex flex-col gap-3">
+            {errorMessage && (
+                <HintText isInvalid role="alert">
+                    {errorMessage}
+                </HintText>
+            )}
+            <div className="flex justify-between gap-3">
+                <div className="hidden items-center gap-2 md:flex">
+                    <InputDateBase slot="start" size="sm" isInvalid={isInvalid} />
+                    <div className="text-md text-quaternary">–</div>
+                    <InputDateBase slot="end" size="sm" isInvalid={isInvalid} />
+                </div>
+                <div className="grid w-full grid-cols-2 gap-3 md:flex md:w-auto">
+                    <Button
+                        size="sm"
+                        color="secondary"
+                        onClick={() => {
+                            onCancel();
+                            close();
+                        }}
+                    >
+                        Cancel
+                    </Button>
+                    <Button
+                        size="sm"
+                        color="primary"
+                        isDisabled={isInvalid}
+                        onClick={() => {
+                            onApply?.();
+                            close();
+                        }}
+                    >
+                        Apply
+                    </Button>
+                </div>
+            </div>
+        </div>
+    );
+};
 
 export const DateRangePicker = ({ value: valueProp, defaultValue, onChange, onApply, onCancel, onOpenChange, size = "sm", ...props }: DateRangePickerProps) => {
     const { locale } = useLocale();
@@ -129,40 +193,14 @@ export const DateRangePicker = ({ value: valueProp, defaultValue, onChange, onAp
         />
     );
 
-    const renderActions = (close: () => void) => (
-        <div className="flex justify-between gap-3">
-            <div className="hidden items-center gap-2 md:flex">
-                <InputDateBase slot="start" size="sm" />
-                <div className="text-md text-quaternary">–</div>
-                <InputDateBase slot="end" size="sm" />
-            </div>
-            <div className="grid w-full grid-cols-2 gap-3 md:flex md:w-auto">
-                <Button
-                    size="sm"
-                    color="secondary"
-                    onClick={() => {
-                        const before = valueAtOpen.current;
-                        const isChanged = value?.start?.toString() !== before?.start?.toString() || value?.end?.toString() !== before?.end?.toString();
-                        if (isChanged) setValue(before);
-                        onCancel?.();
-                        close();
-                    }}
-                >
-                    Cancel
-                </Button>
-                <Button
-                    size="sm"
-                    color="primary"
-                    onClick={() => {
-                        onApply?.();
-                        close();
-                    }}
-                >
-                    Apply
-                </Button>
-            </div>
-        </div>
-    );
+    const handleCancel = () => {
+        const before = valueAtOpen.current;
+        const isChanged = value?.start?.toString() !== before?.start?.toString() || value?.end?.toString() !== before?.end?.toString();
+        if (isChanged) setValue(before);
+        onCancel?.();
+    };
+
+    const renderActions = (close: () => void) => <PickerActions close={close} onCancel={handleCancel} onApply={onApply} />;
 
     return (
         <AriaDateRangePicker

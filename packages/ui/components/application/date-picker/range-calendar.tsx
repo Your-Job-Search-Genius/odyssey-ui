@@ -11,6 +11,7 @@ import {
     CalendarGridHeader as AriaCalendarGridHeader,
     CalendarHeaderCell as AriaCalendarHeaderCell,
     RangeCalendar as AriaRangeCalendar,
+    DateRangePickerStateContext,
     RangeCalendarContext,
     RangeCalendarStateContext,
     useSlottedContext,
@@ -111,6 +112,8 @@ interface RangeCalendarProps extends AriaRangeCalendarProps<DateValue> {
 export const RangeCalendar = ({ presets, visibleDuration, showOutOfRangeDates = false, showPresetsOnDesktop = false, ...props }: RangeCalendarProps) => {
     const isDesktop = useBreakpoint("md");
     const context = useSlottedContext(RangeCalendarContext);
+    // Inside a DateRangePicker, the stacked fields show the range's validation like the picker's own fields (ACMS-4794).
+    const isInvalid = useContext(DateRangePickerStateContext)?.realtimeValidation.isInvalid;
 
     const ContextWrapper = context ? Fragment : RangeCalendarContextProvider;
 
@@ -154,8 +157,8 @@ export const RangeCalendar = ({ presets, visibleDuration, showOutOfRangeDates = 
                     {!isDesktop && (
                         // Stacked: two date(-time) fields side by side are wider than a phone or a 400%-zoomed window.
                         <div className="flex flex-col gap-2 md:hidden">
-                            <InputDateBase slot="start" size="sm" />
-                            <InputDateBase slot="end" size="sm" />
+                            <InputDateBase slot="start" size="sm" isInvalid={isInvalid} />
+                            <InputDateBase slot="end" size="sm" isInvalid={isInvalid} />
                         </div>
                     )}
 
