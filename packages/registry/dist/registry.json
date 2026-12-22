@@ -1,6 +1,6 @@
 {
-  "version": "4.0.9",
-  "generatedAt": "library@4.0.9+components:177+tokens:278+icons:1234",
+  "version": "4.0.10",
+  "generatedAt": "library@4.0.10+components:177+tokens:278+icons:1234",
   "library": {
     "packageName": "@your-job-search-genius/odyssey-ui",
     "importPath": "@your-job-search-genius/odyssey-ui/components"
@@ -3238,7 +3238,7 @@
           "name": "onApply",
           "type": "(() => void) | undefined",
           "required": false,
-          "description": "The function to call when the apply button is clicked."
+          "description": "The function to call when the apply button is clicked. Apply is disabled while the range is invalid, e.g. a typed date outside `minValue` / `maxValue`."
         },
         {
           "name": "onCancel",
