@@ -3,6 +3,12 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.0.10
+
+### Fixes
+
+- **`DateRangePicker` won't apply a typed date outside `minValue` / `maxValue`.** The calendar greys out days outside the limits, but a date typed into the start or end field wasn't held to them: React Aria took it, only marked the range invalid (which showed nowhere in the popover), and Apply applied it. With `maxValue={today}`, typing a future end date and pressing Apply applied it. Now, while the range is invalid, the picker shows React Aria's error message above Cancel / Apply (for example "Value must be 12/22/2026 or earlier.", or "Start date must be before end date." for a reversed range), announced to screen readers (`role="alert"`), both date fields show the invalid state, and Apply is disabled until the range is fixed. Calendar picks and presets are unchanged, as are pickers without `minValue` / `maxValue`. It reads the picker state's realtime validation, so it works with either `validationBehavior`; pass `validationBehavior="aria"` to also mark the date segments `aria-invalid` as they're typed. A controlled `isInvalid` also disables Apply. Jira: ACMS-4794.
+
 ## odyssey-ui 4.0.9
 
 ### Fixes
