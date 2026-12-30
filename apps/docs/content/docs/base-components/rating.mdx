@@ -1,0 +1,61 @@
+---
+title: Rating
+description: Star rating input for feedback, reviews and satisfaction scores.
+---
+
+## Overview
+
+<ComponentPreview demo="base/rating/rating" export="DefaultDemo" />
+
+## Installation
+
+```ts
+import { Rating } from "@/components/base/rating/rating";
+```
+
+## Usage
+
+```tsx
+<Rating label="How was your session?" value={rating} onChange={setRating} />
+```
+
+Values are numbers; `null` means not rated yet. To show an existing or average rating, use [Rating Stars](/docs/foundations/rating-stars) instead.
+
+## Props
+
+**Rating**
+
+<PropsTable component="base/rating/rating" />
+
+## Examples
+
+### Sizes
+
+<ComponentPreview demo="base/rating/rating" export="SizesDemo" />
+
+### Controlled
+
+`getStarLabel` sets what screen readers say for each star, here "4 of 5, Very good".
+
+<ComponentPreview demo="base/rating/rating" export="ControlledDemo" />
+
+### Disabled And Invalid
+
+<ComponentPreview demo="base/rating/rating" export="StatesDemo" />
+
+### Required, In A Form
+
+<ComponentPreview demo="base/rating/rating" export="InFormDemo" />
+
+## Accessibility
+
+- `Rating` is a `radiogroup` of native radios named "1 star", "2 stars" and so on. Screen readers announce radio buttons, which is the standard pattern for a rating.
+- Give it a `label`, or an `aria-label` / `aria-labelledby`.
+- Tab moves to the chosen star, or to the first star when nothing is chosen. Arrow keys move and select.
+- Every star's hit area is at least 24px, and 44px at `size="lg"`.
+
+## Related
+
+- [Rating Stars](/docs/foundations/rating-stars)
+- [Radio Buttons](/docs/base-components/radio-buttons)
+- [Form](/docs/base-components/form)

@@ -66,6 +66,7 @@ interface RatingStarsProps extends HTMLAttributes<HTMLDivElement> {
     starClassName?: string;
 }
 
+/** Read-only star display of a rating, with partial stars. To let people choose a rating, use `Rating`. */
 export const RatingStars = ({ rating = 5, stars = 5, starClassName, ...props }: RatingStarsProps) => {
     return (
         <div role="img" aria-label={`${rating} out of ${stars} stars`} {...props} className={cx("flex", props.className)}>
