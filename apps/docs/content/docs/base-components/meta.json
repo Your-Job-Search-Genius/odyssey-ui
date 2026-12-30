@@ -12,6 +12,7 @@
         "textarea",
         "checkbox",
         "radio-buttons",
+        "rating",
         "toggle",
         "slider",
         "color-picker",

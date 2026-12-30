@@ -47,7 +47,7 @@ const FORBIDDEN_TAG_SUGGESTIONS: Record<string, string | undefined> = {
     select: "Select (or Select.ComboBox for a searchable variant)",
     textarea: "Textarea",
     a: 'Button with an href prop and a "link-*" color variant',
-    form: undefined,
+    form: "Form (from base/form/form, same props as a native form)",
     img: undefined,
     table: undefined,
     label: "the target component's own \"label\" prop (e.g. Input's label prop)",

@@ -39,6 +39,7 @@ export const useFormFieldContext = () => {
     return { ...context, ...fieldState };
 };
 
+/** Form wired to react-hook-form: pass `form={useForm()}` and `onSubmit={form.handleSubmit(...)}`, and wrap each field in `FormField`. Without react-hook-form, use `Form`. */
 export const HookForm = <TFieldValues extends FieldValues = FieldValues>({ form, onSubmit, ...props }: FormProps<TFieldValues>) => {
     return (
         <FormProvider {...form}>

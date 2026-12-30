@@ -67,13 +67,14 @@ describe("validate_jsx: forbidden elements", () => {
         ["select", "Select"],
         ["textarea", "Textarea"],
         ["a", "Button"],
+        ["form", "Use Form (from base/form/form"],
     ])("rejects raw <%s> with a suggested replacement mentioning %s", (tag, suggestionContains) => {
         const result = run(`<${tag}></${tag}>`);
         expect(result.ok).toBe(false);
         expect(result.errors.some((e) => e.message.includes(suggestionContains))).toBe(true);
     });
 
-    it.each(["form", "img", "table", "ul", "ol", "li", "iframe", "svg"])("rejects raw <%s> without fabricating a replacement", (tag) => {
+    it.each(["img", "table", "ul", "ol", "li", "iframe", "svg"])("rejects raw <%s> without fabricating a replacement", (tag) => {
         const result = run(`<${tag}></${tag}>`);
         expect(result.ok).toBe(false);
         expect(result.errors[0]?.message).not.toMatch(/Use \w+ instead/);

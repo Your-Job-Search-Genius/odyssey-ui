@@ -1,6 +1,6 @@
 ---
 title: Form
-description: TODO -- one sentence describing Form's primary use case.
+description: Wrapper for a set of fields and their submit button, with native validation or react-hook-form.
 ---
 
 ## Overview
@@ -16,7 +16,22 @@ import { HookForm } from "@/components/base/form/hook-form";
 
 ## Usage
 
-{/* TODO: minimal usage snippet. */}
+Use `Form` wherever you'd write a `<form>`. It takes the same props, so Enter submits and `FormData` works.
+
+```tsx
+<Form
+    className="flex flex-col gap-4"
+    onSubmit={(event) => {
+        event.preventDefault();
+        save(new FormData(event.currentTarget));
+    }}
+>
+    <Input isRequired name="code" label="Access code" />
+    <Button type="submit">Continue</Button>
+</Form>
+```
+
+If the form uses react-hook-form, use `HookForm` and wrap each field in `FormField`.
 
 ## Props
 
@@ -56,7 +71,9 @@ import { HookForm } from "@/components/base/form/hook-form";
 
 ## Accessibility
 
-{/* TODO: keyboard interactions and ARIA notes. */}
+- Pressing Enter in a field submits the form, the same as its submit button.
+- Submitting with an invalid required field is blocked, and focus moves to the first invalid field.
+- Add an `aria-label` or `aria-labelledby` to expose the form as a landmark.
 
 ## Related
 
