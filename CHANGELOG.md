@@ -3,7 +3,7 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
-## odyssey-ui 4.1.0 · ds-mcp 0.5.1
+## odyssey-ui 4.1.0 · ds-registry 0.5.1 · ds-mcp 0.5.1 · eslint-plugin-ds 0.1.4
 
 ### Added
 
@@ -11,7 +11,7 @@ Notable changes to the published packages. Versions are bumped by hand in each p
 
 ### Fixes
 
-- **The design-system checker points `<form>` to `Form`** (ds-mcp `validate_jsx`). It said `<form>` had no library replacement, but `Form` has shipped all along. The auto-fix now renames the tag too, and `Form`, `HookForm` and `RatingStars` have descriptions in the registry.
+- **The design-system checker points `<form>` to `Form`** (ds-mcp `validate_jsx`, and eslint-plugin-ds, which uses it). It said `<form>` had no library replacement, but `Form` has shipped all along. The auto-fix now renames the tag too, and `Form`, `HookForm` and `RatingStars` have descriptions in the registry.
 
 ## odyssey-ui 4.0.10
 
