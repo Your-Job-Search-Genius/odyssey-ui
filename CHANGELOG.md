@@ -3,6 +3,16 @@
 Notable changes to the published packages. Versions are bumped by hand in each package's
 `package.json`; the publish workflow releases any version not yet on GitHub Packages.
 
+## odyssey-ui 4.1.0 · ds-mcp 0.5.1
+
+### Added
+
+- **`Rating`: a star rating input** (`base/rating/rating`). For feedback and reviews; `RatingStars` stays the read-only display. It reports numbers, takes `label`, `hint`, `name`, `isRequired` and `isInvalid` like the other fields, and works in a `Form`. It's a group of native radios, the standard pattern for ratings, with each option named "3 stars" rather than a bare "3"; `getStarLabel` translates or extends those names.
+
+### Fixes
+
+- **The design-system checker points `<form>` to `Form`** (ds-mcp `validate_jsx`). It said `<form>` had no library replacement, but `Form` has shipped all along. The auto-fix now renames the tag too, and `Form`, `HookForm` and `RatingStars` have descriptions in the registry.
+
 ## odyssey-ui 4.0.10
 
 ### Fixes
